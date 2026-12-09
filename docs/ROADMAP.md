@@ -5,12 +5,14 @@ Connect to the dash, log GATT, request capabilities, send test frames. Result: t
 reachable and answers commands, but does not support phone-driven turn-by-turn on this bike.
 See `docs/EXPERIMENTS.md`.
 
-## Phase 1: ride logging (next)
+## Phase 1: ride logging (scaffolded, untested)
 Phone-only, no dash needed.
-- Core Location tracks in the background, speed, distance, elevation, ride start/stop.
-- Core Motion for lean angle and acceleration.
-- Ride list, ride detail with map and speed graph, GPX export.
-- Storage with SwiftData.
+- Done in the scaffold: Core Location recording with background updates, SwiftData storage,
+  live speed/distance/time, ride list, ride detail with map and speed chart, GPX export.
+  Distance, speed and GPX logic lives in `Sources/RideCore` with unit tests.
+- Not done: lean angle and acceleration from Core Motion. This needs a phone-mount calibration
+  step to be meaningful, so it is deferred.
+- Still to check on a real ride: GPS accuracy filtering, battery use, behavior with the screen locked.
 
 ## Phase 2: maintenance
 - Mileage-based and date-based service items (oil, chain, brake fluid, tires, coolant).

@@ -20,6 +20,8 @@ targets:
     dependencies:
       - package: DashProtocol
         product: DashProtocol
+      - package: DashProtocol
+        product: RideCore
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.example.ninjadash
@@ -29,6 +31,8 @@ targets:
       properties:
         CFBundleDisplayName: Ninja Dash
         UILaunchScreen: {}
-        NSBluetoothAlwaysUsageDescription: Connects to your motorcycle's dash over Bluetooth to show navigation.
+        NSBluetoothAlwaysUsageDescription: Connects to your motorcycle's dash over Bluetooth to read bike information.
+        NSLocationWhenInUseUsageDescription: Records your ride route, speed and distance.
         UIBackgroundModes:
           - bluetooth-central
+          - location

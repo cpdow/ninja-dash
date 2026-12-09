@@ -18,8 +18,12 @@ shows this does not work on the Ninja 500 SE.** Findings (details in `docs/EXPER
 So the project is changing direction. See `docs/ROADMAP.md`. The existing app stays as a
 diagnostic tool for exploring what the dash does and doesn't share.
 
-**Status:** the Bluetooth test app builds and runs on an iPhone and connects to the bike. The ride
-logging, maintenance and telemetry features are not started.
+**Status:**
+- The Bluetooth diagnostic screen builds and runs on an iPhone and connects to the bike.
+- Ride logging (record, ride list, map and speed chart, GPX export) is scaffolded but untested.
+- Maintenance tracking and telemetry are not started.
+
+The app has three tabs: Record, Rides and Dash (the Bluetooth diagnostics).
 
 ## Safety
 
@@ -45,8 +49,9 @@ open NinjaDash.xcodeproj
 | Path | Purpose |
 | --- | --- |
 | `Sources/DashProtocol` | Pure Swift frame encoding and parsing, no Bluetooth dependency |
-| `Tests/DashProtocolTests` | Tests using the documented example frames |
-| `App` | SwiftUI diagnostic app with CoreBluetooth |
+| `Sources/RideCore` | Pure Swift ride math: distance, stats, GPX export |
+| `Tests/` | Unit tests for both packages (`swift test`) |
+| `App` | SwiftUI app: ride logging with CoreLocation and SwiftData, plus CoreBluetooth diagnostics |
 | `docs/PROTOCOL.md` | What is known, with confidence levels |
 | `docs/EXPERIMENTS.md` | Experiment checklist and recorded results |
 | `docs/logs` | Raw logs from bike tests |
