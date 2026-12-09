@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 import DashProtocol
 
 struct ContentView: View {
@@ -79,7 +80,13 @@ struct ContentView: View {
                         .disabled(ble.linkState != .ready)
                     if let caps = ble.capabilities {
                         Text("Turn-by-turn: \(caps.supportsTurnByTurn ? "supported" : "not supported")")
-                        Text(caps.raw.hexString).font(.system(.caption, design: .monospaced))
+                        Text(caps.raw.hexString)
+                            .font(.system(.caption, design: .monospaced))
+                            .textSelection(.enabled)
+                        Text("\(caps.raw.count) bytes")
+                            .font(.caption2)
+                            .foregroundStyle(.secondary)
+                        Button("Copy reply") { UIPasteboard.general.string = caps.raw.hexString }
                     }
                 }
 
@@ -110,6 +117,11 @@ struct ContentView: View {
                             .textSelection(.enabled)
                     }
                     if !ble.log.isEmpty {
+                        Button {
+                            UIPasteboard.general.string = ble.log.joined(separator: "\n")
+                        } label: {
+                            Label("Copy log", systemImage: "doc.on.doc")
+                        }
                         ShareLink(item: ble.log.joined(separator: "\n")) {
                             Label("Share log", systemImage: "square.and.arrow.up")
                         }
