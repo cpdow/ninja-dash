@@ -10,7 +10,7 @@ integration for the Z500, and the wazeology project it references.
 
 - Bluetooth LE, GATT. Advertised name looks like `Kawasaki-XXXX`.
 - Z900 notes say OS-level bonding only, no app-level encryption.
-- The Z500 Home Assistant project reports passkey pairing with authenticated reads and writes. The Ninja 500 shares the Z500 platform, so expect a pairing prompt. Where the passkey comes from is **Unknown**.
+- The Z500 Home Assistant project reports passkey pairing with authenticated reads and writes. The Ninja 500 shares the Z500 platform. In our test the bike was already bonded with the phone, so no prompt appeared. Where a passkey would come from is **Unknown**.
 - One app at a time: Rideology must be closed.
 
 | Role | UUID |
@@ -54,10 +54,26 @@ byte 12 is `F`. The byte indexing may differ on the Ninja 500, so record the raw
 
 `13 0C 00 FF FF 05 00 (BATTERY<<4 | VOICE) (HEADSET<<4 | RIDELOG) FF x6`, sent every 5 s by Rideology.
 
+## Verified on a 2026 Ninja 500 SE ABS ("Kawasaki-EX500J"), 2026-12-09
+
+Raw log: `docs/logs/2026-12-09-ninja500se-dash-test.txt`. The bike had been paired with the phone
+before the test, so the link was already bonded.
+
+- **Verified:** all UUIDs in the table above exist, and notifications enable on all three notify
+  characteristics. Writes to the write characteristic are acknowledged without an iOS prompt.
+- **Verified:** extra service `FEF5` with nine characteristics (unidentified, not written by us).
+  Advertisement lists `180A` and `99EB13AC-…`; `180A` was not among discovered services.
+- **Verified:** capabilities request `1A 00 00` gets `20 02 C0 1A 00` then
+  `1A 0C C1 1A 00` + ten `FF` bytes. All capability fields are `FF` = not available.
+- **Verified:** documented nav and clear frames are acknowledged, answered with
+  `01 05 <n> FF FF 0A 01 41` (n looks like a rolling counter, +2 per command), and produce no
+  change on the dash. The meaning of `0A 01 41` is **Unknown**.
+- Reading: the 4.3" TFT on the Ninja 500 SE does not support phone-driven turn-by-turn (owner's
+  research; consistent with the above, not independently verified).
+
 ## Known unknowns for the Ninja 500 SE
 
-1. Whether UUIDs match the table above.
-2. Where the pairing passkey comes from and how iOS handles it.
-3. Whether the capabilities reply says turn-by-turn is supported.
-4. Whether the dash shows the arrow and distance for a test frame.
-5. Whether an init sequence is needed before nav frames are accepted (not on the Z900).
+1. Where a pairing passkey would come from, if the bike is not already bonded (it was not needed here).
+2. The meaning of the dash's reply messages beyond the capabilities reply.
+3. What bike data the notify channels carry, and how it is encoded.
+4. Whether Rideology offers navigation on this bike (not checked).

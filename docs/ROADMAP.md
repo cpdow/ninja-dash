@@ -1,22 +1,33 @@
 # Roadmap
 
-## Phase 0: protocol bring-up (this scaffold)
-Scan, connect, log GATT, capabilities request, send one test frame.
+## Phase 0: protocol bring-up (done)
+Connect to the dash, log GATT, request capabilities, send test frames. Result: the dash is
+reachable and answers commands, but does not support phone-driven turn-by-turn on this bike.
+See `docs/EXPERIMENTS.md`.
 
-## Phase 1: navigation
-- iOS cannot read Google Maps or Apple Maps guidance, so build our own guidance layer.
-- Route with MapKit (MKDirections) first; evaluate Google routes only after checking their terms.
-- Core Location in the background with a step-tracking engine: current step, distance to next maneuver, off-route detection and reroute.
-- Map MapKit and routing step types to dash maneuver codes. Use counter-clockwise roundabouts for US right-hand traffic.
-- Throttle updates, send on change, clear on arrival.
-- Background modes: Bluetooth central and location; CoreBluetooth state restoration for reconnects.
-- Auto-reconnect when the bike is switched on.
+## Phase 1: ride logging (next)
+Phone-only, no dash needed.
+- Core Location tracks in the background, speed, distance, elevation, ride start/stop.
+- Core Motion for lean angle and acceleration.
+- Ride list, ride detail with map and speed graph, GPX export.
+- Storage with SwiftData.
 
-## Phase 2: ride logging
-GPX-style tracks, speed, lean angle and acceleration from Core Motion, ride stats, export.
+## Phase 2: maintenance
+- Mileage-based and date-based service items (oil, chain, brake fluid, tires, coolant).
+- Odometer entry, reminders as local notifications, service history.
 
-## Phase 3: maintenance
-Mileage and date-based service items, reminders, odometer entry.
+## Phase 3: bike telemetry
+- Read-only requests to learn what the dash shares (speed, RPM, temperatures, odometer).
+- The Home Assistant Z500 integration reads these over the same BLE service, so it is plausible,
+  but the data format on the Ninja 500 SE is unverified.
+- Tie telemetry into ride logs and maintenance (automatic mileage).
+- Keep the existing diagnostic screen for experiments.
 
-## Phase 4: bike telemetry
-Read the notify characteristics. The Home Assistant Z500 integration shows speed, RPM and temperature are available over Rideology BLE, so decode them for the Ninja 500 once Phase 0 passes.
+## Phase 4 (optional): navigation off the dash
+- Phone-mounted display with voice prompts through a helmet headset.
+- Route with MapKit; Core Location step tracking, off-route detection and rerouting.
+- Only worth building if existing navigation apps don't cover what you want.
+
+## Parked: dash navigation
+Revisit only if a Rideology or firmware update adds navigation to this dash. If it does, the
+frame encoder in `Sources/DashProtocol` and the notes in `docs/PROTOCOL.md` are ready to use.

@@ -1,19 +1,31 @@
 # Ninja Dash
 
-An iPhone app project to show turn-by-turn navigation on the factory TFT dash of a
-2026 Kawasaki Ninja 500 SE ABS, without going through Kawasaki's Rideology app.
-Ride logging, telemetry and maintenance tracking are planned for later.
+An iPhone companion app for a 2026 Kawasaki Ninja 500 SE ABS: ride logging, maintenance
+tracking and, where the bike allows, telemetry. It works without Kawasaki's Rideology app.
 
-**Status: untested scaffold.** The code has not been compiled or run, and nothing has been
-tried on a real bike. The first goal is to find out whether the Ninja 500 dash accepts
-the same navigation frames as Kawasaki's other BLE5 dashes.
+## Where the project stands
+
+The original goal was turn-by-turn navigation on the factory TFT dash. **Testing on the real bike
+shows this does not work on the Ninja 500 SE.** Findings (details in `docs/EXPERIMENTS.md`):
+
+- The dash speaks the same Bluetooth protocol family as Kawasaki's larger bikes: the documented
+  service and characteristic UUIDs are all present, and it accepts and answers commands.
+- Its capabilities reply reports nothing available, and a correctly built navigation frame is
+  acknowledged but never shown. The bike had been paired with the phone beforehand.
+- The Ninja 500 SE has the smaller 4.3" TFT, which the owner's research indicates lacks turn-by-turn
+  that the larger 5" dash has. We have not independently confirmed that, but our results agree.
+
+So the project is changing direction. See `docs/ROADMAP.md`. The existing app stays as a
+diagnostic tool for exploring what the dash does and doesn't share.
+
+**Status:** the Bluetooth test app builds and runs on an iPhone and connects to the bike. The ride
+logging, maintenance and telemetry features are not started.
 
 ## Safety
 
-- Run all experiments with the bike stationary.
+- Run all dash experiments with the bike stationary.
 - This is unofficial and unaffiliated with Kawasaki. Kawasaki states Rideology is not meant to be used while riding.
 - Only documented frames are sent. The app has no raw-write feature on purpose.
-- Directions can be late or wrong. Never rely on this as a safety system.
 
 ## Quick start (Mac with Xcode 15+)
 
@@ -28,24 +40,16 @@ open NinjaDash.xcodeproj
 3. Force-quit Rideology on the phone. The dash talks to one app at a time.
 4. Unit tests for the frame encoder: `swift test` in the repo root.
 
-## First experiments
-
-Follow `docs/EXPERIMENTS.md` and record the results there. In short:
-
-1. Scan, connect, and read the service and characteristic list in the log.
-2. Check whether the documented UUIDs exist on your bike.
-3. Request capabilities and see whether turn-by-turn is reported as supported.
-4. Send one test frame and see whether the dash shows it.
-
 ## Layout
 
 | Path | Purpose |
 | --- | --- |
 | `Sources/DashProtocol` | Pure Swift frame encoding and parsing, no Bluetooth dependency |
 | `Tests/DashProtocolTests` | Tests using the documented example frames |
-| `App` | SwiftUI test app with CoreBluetooth |
+| `App` | SwiftUI diagnostic app with CoreBluetooth |
 | `docs/PROTOCOL.md` | What is known, with confidence levels |
-| `docs/EXPERIMENTS.md` | Checklist and results log |
+| `docs/EXPERIMENTS.md` | Experiment checklist and recorded results |
+| `docs/logs` | Raw logs from bike tests |
 | `docs/ROADMAP.md` | Planned phases |
 
 ## Credits and licensing
