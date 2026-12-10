@@ -8,7 +8,7 @@ struct RootView: View {
             RideListView()
                 .tabItem { Label("Rides", systemImage: "list.bullet") }
             ContentView()
-                .tabItem { Label("Dash", systemImage: "antenna.radiowaves.left.and.right") }
+                .tabItem { Label("Bike", systemImage: "antenna.radiowaves.left.and.right") }
         }
     }
 }

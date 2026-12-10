@@ -23,7 +23,7 @@ diagnostic tool for exploring what the dash does and doesn't share.
 - Ride logging (record, ride list, map and speed chart, GPX export) is scaffolded but untested.
 - Maintenance tracking and telemetry are not started.
 
-The app has three tabs: Record, Rides and Dash (the Bluetooth diagnostics).
+The app has three tabs: Record, Rides and Bike (Bluetooth connection, with a collapsed Diagnostics section).
 
 ## Safety
 
