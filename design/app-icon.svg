@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="1024" height="1024">
+  <!-- Ninja Dash app icon: gauge with a generic sportbike silhouette. Full-bleed square; iOS rounds the corners. -->
+  <rect width="512" height="512" fill="#101216"/>
+  <path d="M149.9 382.1 A150 150 0 1 1 362.1 382.1" fill="none" stroke="#3a3f47" stroke-width="34" stroke-linecap="round"/>
+  <path d="M149.9 382.1 A150 150 0 1 1 385.1 199.6" fill="none" stroke="#ff7a1a" stroke-width="34" stroke-linecap="round"/>
+  <g transform="translate(142.5 225.3) scale(1.32)" fill="#ffffff" stroke="#ffffff" stroke-linejoin="round" stroke-linecap="round">
+    <circle cx="22" cy="58" r="19" fill="none" stroke-width="8"/>
+    <circle cx="148" cy="58" r="19" fill="none" stroke-width="8"/>
+    <path d="M150 26 L134 18 L124 10 L112 12 L104 24 L92 20 L70 22 L54 20 L30 10 L8 12 L14 24 L38 33 L56 44 L90 54 L112 48 L134 32 Z" stroke-width="4"/>
+    <path d="M128 30 L148 58" fill="none" stroke-width="7"/>
+    <path d="M56 44 L22 58" fill="none" stroke-width="7"/>
+  </g>
+</svg>
